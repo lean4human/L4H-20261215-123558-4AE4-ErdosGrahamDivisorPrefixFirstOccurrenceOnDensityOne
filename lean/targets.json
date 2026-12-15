@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e64441e2c9feaa1ba609ef4d8c5d0bae8573d4ac14189e72d03a523e6d24136e",
-      "source": {
-        "revision": "f7c7fc021b98d4626c76c3e2749cfd347cf68240",
-        "path": "README.md",
-        "sha256": "73a90075efc197065061534276171f31b7f7de97c7f62171aff0e9f508954951",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 9, printed page 93, PDF page 89, paragraph starting “For a given n”, the parenthetical question about almost all integers.",
-        "prior_credit": "Terence Tao gave the original counting obstruction in 2025. Vjekoslav Kovač drew the density consequence and gave a strengthened written proof in 2026."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n\\ge 2$, list its divisors as $1<d_1<\\cdots<d_r=n$, leaving out the divisor $1$. Let $D_n$ consist of the nonempty prefix sums $\\sum_{i=1}^{j}d_i$ for $1\\le j\\le r$. When $N$ belongs to some $D_n$, let $f(N)$ be the least such $n$. Otherwise $f(N)$ is undefined.\n\nIs there a fixed set $A\\subseteq\\mathbb{N}$ of natural density one such that $f(N)$ is defined for all sufficiently large $N\\in A$ and $f(N)=o(N)$ as $N\\to\\infty$ through $A$? Equivalently, for every $\\varepsilon>0$ there is an integer $N_0\\ge 2$ such that each integer $N\\ge N_0$ in $A$ has a witness $n\\ge 2$ with $N\\in D_n$ and $n\\le\\varepsilon N$.",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆的约数前缀和首次出现问题（自然密度为一）",
           "value": "判定所需整数为次线性规模的约数前缀和表示，是否能覆盖一个自然密度为一的集合。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "末项可为 n。1 不入和。前缀必须非空。无表示值没有见证。有限端点不会改变密度极限。",
+        "correspondence": {
+          "conclusion": "在 A 上最终有表示，且最小指标与所表示整数的比值沿 A 趋零。",
+          "correspondence": "冻结 Lean 用末项 t 截取递增约数表。自然数良序把任一小见证和最小指标相联系。A 的补集对应固定 Erdos468.erdos_468.parts.iii 的零密度例外集。",
+          "definitions": "Dₙ 由 n 的非单位正约数的非空前缀和组成。f(N) 是存在表示时的最小指标。几乎所有按自然密度一解释。",
+          "hypotheses": "先给出同一个自然密度为一的集合 A。对每个 ε>0，选 N₀≥2，使目标约束适用于所有 N≥N₀ 且 N∈A。",
+          "reviewer": "site-review-hqp2gCQ9qmw4CWXOV8Dxhikq9L-6iBS7lFkNiI0HeXg",
+          "scope": "审核的是 p.93 括号中的 almost all 子问。全体充分大版本、E1054 的上极限问题与 E460 的有限和各有自己的目标。",
+          "source_statement": "Erdős 与 Graham 1980 年专著第 9 节，印刷 p.93，PDF p.89，以“For a given n”开头的一段，具体是“(or perhaps just for almost all N?)”。"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用约数有限集、求和、计数和实数极限。固定 Formal Conjectures 声明用于交叉核对，Kovač 书面定理支持解答归功。",
+        "domains": "n、t、N、N₀ 和 X 为自然数。ε 和比例为实数。n 和 N₀ 至少为 2。",
+        "evidence": {
+          "audit_sha256": "54e1060005282382d8b0367d90dcc7fce43fd3239790c5b94b8b7783f746cd6c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cde4e93cdd7987e17ac9d1a2f8e7bb0c0498ba69ecf2ef57bbee131eb2351cf1"
+        },
+        "nonvacuity": "密度一保证任意阈值以外都有 A 的成员。取 ε=1 已强制最终可表示。",
+        "preparer": "site-publication-f7c7fc021b98d4626c76c3e2749cfd347cf68240",
+        "reviewer": "site-review-hqp2gCQ9qmw4CWXOV8Dxhikq9L-6iBS7lFkNiI0HeXg",
+        "source_sha256": "73a90075efc197065061534276171f31b7f7de97c7f62171aff0e9f508954951",
+        "target_digest": "e64441e2c9feaa1ba609ef4d8c5d0bae8573d4ac14189e72d03a523e6d24136e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 9, printed page 93, PDF page 89, paragraph starting “For a given n”, the parenthetical question about almost all integers.",
+        "path": "README.md",
+        "prior_credit": "Terence Tao gave the original counting obstruction in 2025. Vjekoslav Kovač drew the density consequence and gave a strengthened written proof in 2026.",
+        "revision": "f7c7fc021b98d4626c76c3e2749cfd347cf68240",
+        "sha256": "73a90075efc197065061534276171f31b7f7de97c7f62171aff0e9f508954951"
+      },
+      "state": "ready",
+      "target_digest": "e64441e2c9feaa1ba609ef4d8c5d0bae8573d4ac14189e72d03a523e6d24136e"
     }
   }
 }

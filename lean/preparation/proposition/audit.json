@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "D₀ 和 D₁ 为空。D₄={2,6}，其中 6=2+4 包含 n 自身。",
+      "clause": "en-divisor-prefix",
+      "conclusion": "有限求和正好生成原书所列的非空前缀和。可取 t=n。",
+      "definitions": "n.divisors 中满足 1<d 且 d≤t 的元素恰是递增约数表内截至 t 的全部非单位项。",
+      "dependencies": "Mathlib 的 Nat.divisors 和有限求和。固定 Erdos468.D 与 mem_D 给出同一末项参数化。",
+      "hypotheses": "t 是 n 的约数，且 t>1。前缀至少包含 t。",
+      "nonvacuity": "质数 p 也有一个非空前缀，和为 p。",
+      "quantifiers": "给定 n≥2，对每个非单位约数末项 t 取截至 t 的前缀。",
+      "scope_and_credit": "p.93 的 1<d₁ 排除单位因子。作者在下一段才用 proper divisors 提出另一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0、1、4 均无表示。若 4 为单项，则 4 整除 n 会令 2 在 4 之前出现。两项之和至少为 5。",
+      "clause": "en-first-occurrence",
+      "conclusion": "小见证等价于 f(N) 有定义且 f(N)≤εN。最小性给出正向推导，反向用最小指标的实际表示。",
+      "definitions": "f(N) 是表示 N 的指标非空时的最小元。指标集为空时无定义。",
+      "dependencies": "自然数良序、实数强制转换保序，以及固定 Erdos468.f_mem、f_le 和 smallWitness_iff_f。",
+      "hypotheses": "2≤n，t 是非单位约数，前缀和等于 N。",
+      "nonvacuity": "无表示值没有见证。在目标中取 ε=1 即要求 A 的某个尾段全部有表示。",
+      "quantifiers": "给定 N 和比例界，见证必须给出一个自然数指标 n 和一个末项 t。",
+      "scope_and_credit": "p.93 用 least value 定义首次出现，见证保留该部分函数的语义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=0、改用 [1,X] 和删除有限初段均不改变极限。",
+      "clause": "en-natural-density",
+      "conclusion": "密度极限为 1。对 X>0，补集的比例恰为 1 减原比例，因此补集自然密度为零。",
+      "definitions": "Set.Iio X 是自然数初段 [0,X)，ncard 计数后转成实数并除以 X。",
+      "dependencies": "Mathlib 的 Set.Iio、Set.ncard 和 Filter.Tendsto。固定 Erdos468.erdos_468.parts.iii 使用补集表述。",
+      "hypotheses": "与初段相交得到有限集，极限只使用最终为正的 X。",
+      "nonvacuity": "有限集的密度为零，故 A 无上界。",
+      "quantifiers": "先取一个 A⊆ℕ，截面上界 X 沿自然数趋于无穷。",
+      "scope_and_credit": "将 p.93 括号所说的 almost all N 解释为自然密度一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "起点取 2 仅改变有限初段，并保证 N 作分母时为正。",
+      "clause": "en-eventual-sublinearity",
+      "conclusion": "f 在 A 上最终有定义，且其与 N 的比值沿 A 趋于零。目标的证明或否证直接回答原问。",
+      "definitions": "小见证是满足 n≤εN 的实际表示。借最小性可将其改写为 f(N)/N≤ε。",
+      "dependencies": "erdos468SmallWitness、密度极限以及固定 Erdos468.erdos_468.parts.iii。",
+      "hypotheses": "ε 是正实数。N 来自固定 A 的尾段，N≥N₀≥2。",
+      "nonvacuity": "任意阈值之外仍有 A 的成员。每个 ε 都要求其对应的整个尾段提供见证。",
+      "quantifiers": "∃A 在 ∀ε>0 之前。N₀ 随 ε 选择。每个 N≥N₀ 且 N∈A 各有 n 与 t。",
+      "scope_and_credit": "锁定 p.93 的 almost all 子问。Kovač 后来给出了覆盖这一问的书面否证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "D₀ 和 D₁ 为空。D₄={2,6}，其中 6=2+4 包含 n 自身。",
+      "clause": "zh-divisor-prefix",
+      "conclusion": "有限求和正好生成原书所列的非空前缀和。可取 t=n。",
+      "definitions": "n.divisors 中满足 1<d 且 d≤t 的元素恰是递增约数表内截至 t 的全部非单位项。",
+      "dependencies": "Mathlib 的 Nat.divisors 和有限求和。固定 Erdos468.D 与 mem_D 给出同一末项参数化。",
+      "hypotheses": "t 是 n 的约数，且 t>1。前缀至少包含 t。",
+      "nonvacuity": "质数 p 也有一个非空前缀，和为 p。",
+      "quantifiers": "给定 n≥2，对每个非单位约数末项 t 取截至 t 的前缀。",
+      "scope_and_credit": "p.93 的 1<d₁ 排除单位因子。作者在下一段才用 proper divisors 提出另一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0、1、4 均无表示。若 4 为单项，则 4 整除 n 会令 2 在 4 之前出现。两项之和至少为 5。",
+      "clause": "zh-first-occurrence",
+      "conclusion": "小见证等价于 f(N) 有定义且 f(N)≤εN。最小性给出正向推导，反向用最小指标的实际表示。",
+      "definitions": "f(N) 是表示 N 的指标非空时的最小元。指标集为空时无定义。",
+      "dependencies": "自然数良序、实数强制转换保序，以及固定 Erdos468.f_mem、f_le 和 smallWitness_iff_f。",
+      "hypotheses": "2≤n，t 是非单位约数，前缀和等于 N。",
+      "nonvacuity": "无表示值没有见证。在目标中取 ε=1 即要求 A 的某个尾段全部有表示。",
+      "quantifiers": "给定 N 和比例界，见证必须给出一个自然数指标 n 和一个末项 t。",
+      "scope_and_credit": "p.93 用 least value 定义首次出现，见证保留该部分函数的语义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=0、改用 [1,X] 和删除有限初段均不改变极限。",
+      "clause": "zh-natural-density",
+      "conclusion": "密度极限为 1。对 X>0，补集的比例恰为 1 减原比例，因此补集自然密度为零。",
+      "definitions": "Set.Iio X 是自然数初段 [0,X)，ncard 计数后转成实数并除以 X。",
+      "dependencies": "Mathlib 的 Set.Iio、Set.ncard 和 Filter.Tendsto。固定 Erdos468.erdos_468.parts.iii 使用补集表述。",
+      "hypotheses": "与初段相交得到有限集，极限只使用最终为正的 X。",
+      "nonvacuity": "有限集的密度为零，故 A 无上界。",
+      "quantifiers": "先取一个 A⊆ℕ，截面上界 X 沿自然数趋于无穷。",
+      "scope_and_credit": "将 p.93 括号所说的 almost all N 解释为自然密度一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "起点取 2 仅改变有限初段，并保证 N 作分母时为正。",
+      "clause": "zh-eventual-sublinearity",
+      "conclusion": "f 在 A 上最终有定义，且其与 N 的比值沿 A 趋于零。目标的证明或否证直接回答原问。",
+      "definitions": "小见证是满足 n≤εN 的实际表示。借最小性可将其改写为 f(N)/N≤ε。",
+      "dependencies": "erdos468SmallWitness、密度极限以及固定 Erdos468.erdos_468.parts.iii。",
+      "hypotheses": "ε 是正实数。N 来自固定 A 的尾段，N≥N₀≥2。",
+      "nonvacuity": "任意阈值之外仍有 A 的成员。每个 ε 都要求其对应的整个尾段提供见证。",
+      "quantifiers": "∃A 在 ∀ε>0 之前。N₀ 随 ε 选择。每个 N≥N₀ 且 N∈A 各有 n 与 t。",
+      "scope_and_credit": "锁定 p.93 的 almost all 子问。Kovač 后来给出了覆盖这一问的书面否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cde4e93cdd7987e17ac9d1a2f8e7bb0c0498ba69ecf2ef57bbee131eb2351cf1",
+  "repository": "lean4human/L4H-20261215-123558-4AE4-ErdosGrahamDivisorPrefixFirstOccurrenceOnDensityOne",
+  "reviewer_operation": "site-review-hqp2gCQ9qmw4CWXOV8Dxhikq9L-6iBS7lFkNiI0HeXg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "p.93 原图先从大于 1 的约数列出非空前缀和，随后定义最小出现指标并问“or perhaps just for almost all N?”。冻结中英题面和 Lean 都允许 n 自身入和，每个比例界均要求实际表示。自然数良序给出小见证与最小指标的双向等价。固定自然密度一集合与固定零密度例外集互补，且置于所有正比例界之前。冻结的闭合命题及其否定因而完整对应这一子问。Kovač 后来的定理 1 经 N↦N+1 完整否证该命题。",
+  "source_digest": "73a90075efc197065061534276171f31b7f7de97c7f62171aff0e9f508954951",
+  "target_id": "proposition"
+}

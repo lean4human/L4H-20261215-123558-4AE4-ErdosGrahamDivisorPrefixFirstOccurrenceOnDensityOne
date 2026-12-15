@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n\\ge 2$, list its divisors as $1<d_1<\\cdots<d_r=n$, leaving out the divisor $1$. Let $D_n$ consist of the nonempty prefix sums $\\sum_{i=1}^{j}d_i$ for $1\\le j\\le r$.",
+      "id": "en-divisor-prefix",
+      "lean_fragment": "def erdos468PrefixSum (n t : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors.filter (fun d => 1 < d ∧ d ≤ t), d\n\ndef erdos468SmallWitness (N : ℕ) (ε : ℝ) : Prop :=\n  ∃ n t : ℕ, 2 ≤ n ∧ t ∈ n.divisors ∧ 1 < t ∧\n    erdos468PrefixSum n t = N ∧ (n : ℝ) ≤ ε * (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $N$ belongs to some $D_n$, let $f(N)$ be the least such $n$. Otherwise $f(N)$ is undefined.",
+      "id": "en-first-occurrence",
+      "lean_fragment": "def erdos468SmallWitness (N : ℕ) (ε : ℝ) : Prop :=\n  ∃ n t : ℕ, 2 ≤ n ∧ t ∈ n.divisors ∧ 1 < t ∧\n    erdos468PrefixSum n t = N ∧ (n : ℝ) ≤ ε * (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Natural density one means $\\lim_{X\\to\\infty}|A\\cap[0,X)|/X=1$ through positive integers $X$. The set $A$ is shared by all $\\varepsilon>0$.",
+      "id": "en-natural-density",
+      "lean_fragment": "∃ A : Set ℕ,\n    Tendsto (fun X : ℕ => ((A ∩ Set.Iio X).ncard : ℝ) / (X : ℝ)) atTop (𝓝 (1 : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a fixed set $A\\subseteq\\mathbb{N}$ of natural density one such that $f(N)$ is defined for all sufficiently large $N\\in A$ and $f(N)=o(N)$ as $N\\to\\infty$ through $A$? Equivalently, for every $\\varepsilon>0$ there is an integer $N_0\\ge 2$ such that each integer $N\\ge N_0$ in $A$ has a witness $n\\ge 2$ with $N\\in D_n$ and $n\\le\\varepsilon N$.",
+      "id": "en-eventual-sublinearity",
+      "lean_fragment": "def erdos468SmallWitness (N : ℕ) (ε : ℝ) : Prop :=\n  ∃ n t : ℕ, 2 ≤ n ∧ t ∈ n.divisors ∧ 1 < t ∧\n    erdos468PrefixSum n t = N ∧ (n : ℝ) ≤ ε * (N : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∃ A : Set ℕ,\n    Tendsto (fun X : ℕ => ((A ∩ Set.Iio X).ncard : ℝ) / (X : ℝ)) atTop (𝓝 (1 : ℝ)) ∧\n    ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧\n      ∀ N : ℕ, N₀ ≤ N → N ∈ A → erdos468SmallWitness N ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个整数 $n\\ge 2$，将其大于 $1$ 的约数递增排列为 $1<d_1<\\cdots<d_r=n$。令 $D_n$ 为所有非空约数前缀的和，即 $1\\le j\\le r$ 时的 $\\sum_{i=1}^{j}d_i$。",
+      "id": "zh-divisor-prefix",
+      "lean_fragment": "def erdos468PrefixSum (n t : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors.filter (fun d => 1 < d ∧ d ≤ t), d\n\ndef erdos468SmallWitness (N : ℕ) (ε : ℝ) : Prop :=\n  ∃ n t : ℕ, 2 ≤ n ∧ t ∈ n.divisors ∧ 1 < t ∧\n    erdos468PrefixSum n t = N ∧ (n : ℝ) ≤ ε * (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若 $N$ 属于某个 $D_n$，令 $f(N)$ 为最小的此类 $n$。若没有这样的 $n$，则 $f(N)$ 无定义。",
+      "id": "zh-first-occurrence",
+      "lean_fragment": "def erdos468SmallWitness (N : ℕ) (ε : ℝ) : Prop :=\n  ∃ n t : ℕ, 2 ≤ n ∧ t ∈ n.divisors ∧ 1 < t ∧\n    erdos468PrefixSum n t = N ∧ (n : ℝ) ≤ ε * (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "自然密度为一指 $\\lim_{X\\to\\infty}|A\\cap[0,X)|/X=1$，其中 $X$ 取正整数。同一个集合 $A$ 适用于所有 $\\varepsilon>0$。",
+      "id": "zh-natural-density",
+      "lean_fragment": "∃ A : Set ℕ,\n    Tendsto (fun X : ℕ => ((A ∩ Set.Iio X).ncard : ℝ) / (X : ℝ)) atTop (𝓝 (1 : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在一个固定的自然密度为一的集合 $A\\subseteq\\mathbb{N}$，使得 $f(N)$ 对所有充分大的 $N\\in A$ 都有定义，并且当 $N$ 沿 $A$ 趋于无穷时满足 $f(N)=o(N)$？等价地，对每个 $\\varepsilon>0$，存在整数 $N_0\\ge 2$，使得每个满足 $N\\ge N_0$ 且 $N\\in A$ 的整数 $N$ 都有某个见证 $n\\ge 2$，满足 $N\\in D_n$ 且 $n\\le\\varepsilon N$。",
+      "id": "zh-eventual-sublinearity",
+      "lean_fragment": "def erdos468SmallWitness (N : ℕ) (ε : ℝ) : Prop :=\n  ∃ n t : ℕ, 2 ≤ n ∧ t ∈ n.divisors ∧ 1 < t ∧\n    erdos468PrefixSum n t = N ∧ (n : ℝ) ≤ ε * (N : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∃ A : Set ℕ,\n    Tendsto (fun X : ℕ => ((A ∩ Set.Iio X).ncard : ℝ) / (X : ℝ)) atTop (𝓝 (1 : ℝ)) ∧\n    ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧\n      ∀ N : ℕ, N₀ ≤ N → N ∈ A → erdos468SmallWitness N ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f7c7fc021b98d4626c76c3e2749cfd347cf68240",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement requires an actual divisor-prefix witness at each integer in the relevant tail of a single density-one set, with a separate threshold for each positive ratio bound.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Terence Tao gave the counting argument in 2025. Vjekoslav Kovač drew the density consequence and gave a strengthened written proof in 2026.",
+      "motivation": "The first occurrence of an integer can require a large index. The question asks whether sublinear indices suffice on a set of natural density one.",
+      "statement": "For an integer $n\\ge 2$, list its divisors as $1<d_1<\\cdots<d_r=n$, leaving out the divisor $1$. Let $D_n$ consist of the nonempty prefix sums $\\sum_{i=1}^{j}d_i$ for $1\\le j\\le r$. When $N$ belongs to some $D_n$, let $f(N)$ be the least such $n$. Otherwise $f(N)$ is undefined.\n\nIs there a fixed set $A\\subseteq\\mathbb{N}$ of natural density one such that $f(N)$ is defined for all sufficiently large $N\\in A$ and $f(N)=o(N)$ as $N\\to\\infty$ through $A$? Equivalently, for every $\\varepsilon>0$ there is an integer $N_0\\ge 2$ such that each integer $N\\ge N_0$ in $A$ has a witness $n\\ge 2$ with $N\\in D_n$ and $n\\le\\varepsilon N$.",
+      "title": "Erdős and Graham’s divisor-prefix first-occurrence question on a set of density one"
+    },
+    "zh": {
+      "contribution": "形式化使用同一个自然密度一集合。每个正比例界可以选自己的起点，并要求集合中从该点起的每个整数都给出实际约数前缀见证。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆在 1980 年专著中提出此问。陶哲轩于 2025 年给出计数论证。维耶科斯拉夫·科瓦奇推出密度结论，并于 2026 年给出加强的书面证明。",
+      "motivation": "一个整数首次出现在约数前缀和中时，所需下标可能很大。本题问能否在自然密度为一的集合上把所需下标控制在次线性规模。",
+      "statement": "对每个整数 $n\\ge 2$，将其大于 $1$ 的约数递增排列为 $1<d_1<\\cdots<d_r=n$。令 $D_n$ 为所有非空约数前缀的和，即 $1\\le j\\le r$ 时的 $\\sum_{i=1}^{j}d_i$。若 $N$ 属于某个 $D_n$，令 $f(N)$ 为最小的此类 $n$。若没有这样的 $n$，则 $f(N)$ 无定义。\n\n是否存在一个固定的自然密度为一的集合 $A\\subseteq\\mathbb{N}$，使得 $f(N)$ 对所有充分大的 $N\\in A$ 都有定义，并且当 $N$ 沿 $A$ 趋于无穷时满足 $f(N)=o(N)$？等价地，对每个 $\\varepsilon>0$，存在整数 $N_0\\ge 2$，使得每个满足 $N\\ge N_0$ 且 $N\\in A$ 的整数 $N$ 都有某个见证 $n\\ge 2$，满足 $N\\in D_n$ 且 $n\\le\\varepsilon N$。",
+      "title": "埃尔德什与格雷厄姆的约数前缀和首次出现问题（自然密度为一）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-123558-4AE4-ErdosGrahamDivisorPrefixFirstOccurrenceOnDensityOne",
+  "review_scope": {
+    "boundary_cases": "末项可为 n。1 不入和。前缀必须非空。无表示值没有见证。有限端点不会改变密度极限。",
+    "correspondence": {
+      "conclusion": "在 A 上最终有表示，且最小指标与所表示整数的比值沿 A 趋零。",
+      "correspondence": "冻结 Lean 用末项 t 截取递增约数表。自然数良序把任一小见证和最小指标相联系。A 的补集对应固定 Erdos468.erdos_468.parts.iii 的零密度例外集。",
+      "definitions": "Dₙ 由 n 的非单位正约数的非空前缀和组成。f(N) 是存在表示时的最小指标。几乎所有按自然密度一解释。",
+      "hypotheses": "先给出同一个自然密度为一的集合 A。对每个 ε>0，选 N₀≥2，使目标约束适用于所有 N≥N₀ 且 N∈A。",
+      "reviewer": "site-review-hqp2gCQ9qmw4CWXOV8Dxhikq9L-6iBS7lFkNiI0HeXg",
+      "scope": "审核的是 p.93 括号中的 almost all 子问。全体充分大版本、E1054 的上极限问题与 E460 的有限和各有自己的目标。",
+      "source_statement": "Erdős 与 Graham 1980 年专著第 9 节，印刷 p.93，PDF p.89，以“For a given n”开头的一段，具体是“(or perhaps just for almost all N?)”。"
+    },
+    "dependencies": "冻结目标导入 Mathlib，使用约数有限集、求和、计数和实数极限。固定 Formal Conjectures 声明用于交叉核对，Kovač 书面定理支持解答归功。",
+    "domains": "n、t、N、N₀ 和 X 为自然数。ε 和比例为实数。n 和 N₀ 至少为 2。",
+    "nonvacuity": "密度一保证任意阈值以外都有 A 的成员。取 ε=1 已强制最终可表示。",
+    "preparer": "site-publication-f7c7fc021b98d4626c76c3e2749cfd347cf68240",
+    "reviewer": "site-review-hqp2gCQ9qmw4CWXOV8Dxhikq9L-6iBS7lFkNiI0HeXg",
+    "source_sha256": "73a90075efc197065061534276171f31b7f7de97c7f62171aff0e9f508954951",
+    "target_digest": "e64441e2c9feaa1ba609ef4d8c5d0bae8573d4ac14189e72d03a523e6d24136e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 9, printed page 93, PDF page 89, paragraph starting “For a given n”, the parenthetical question about almost all integers.",
+    "path": "README.md",
+    "prior_credit": "Terence Tao gave the original counting obstruction in 2025. Vjekoslav Kovač drew the density consequence and gave a strengthened written proof in 2026.",
+    "revision": "f7c7fc021b98d4626c76c3e2749cfd347cf68240",
+    "sha256": "73a90075efc197065061534276171f31b7f7de97c7f62171aff0e9f508954951"
+  },
+  "source_digest": "73a90075efc197065061534276171f31b7f7de97c7f62171aff0e9f508954951",
+  "sources": {
+    "README.md": {
+      "sha256": "73a90075efc197065061534276171f31b7f7de97c7f62171aff0e9f508954951"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\ndef erdos468PrefixSum (n t : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors.filter (fun d => 1 < d ∧ d ≤ t), d\n\ndef erdos468SmallWitness (N : ℕ) (ε : ℝ) : Prop :=\n  ∃ n t : ℕ, 2 ≤ n ∧ t ∈ n.divisors ∧ 1 < t ∧\n    erdos468PrefixSum n t = N ∧ (n : ℝ) ≤ ε * (N : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∃ A : Set ℕ,\n    Tendsto (fun X : ℕ => ((A ∩ Set.Iio X).ncard : ℝ) / (X : ℝ)) atTop (𝓝 (1 : ℝ)) ∧\n    ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧\n      ∀ N : ℕ, N₀ ≤ N → N ∈ A → erdos468SmallWitness N ε\n",
+    "state": "preparing",
+    "target_digest": "e64441e2c9feaa1ba609ef4d8c5d0bae8573d4ac14189e72d03a523e6d24136e"
+  },
+  "target_id": "proposition"
+}
